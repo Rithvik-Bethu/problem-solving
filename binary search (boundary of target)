@@ -1,0 +1,30 @@
+#a list is given where i have to find target
+#find the boundaries of the target
+def recursive_binary_search(nums,target,left,right):
+    if left > right:
+        return -1
+    else:
+        mid = (left+right)//2
+        if nums[mid] == target:
+            #same number,leftmost element
+            left_boundary = 0
+            right_boundary = 0
+            for i in range(mid,0,-1): #loop for left boundary
+                if nums[i] == target:
+                    left_boundary = i
+                else:
+                    break 
+            for i in range(mid,len(nums)): #loop for right boundary
+                if nums[i] == target:
+                    right_boundary = i 
+                else:
+                    break
+            return left_boundary,right_boundary
+        elif nums[mid] < target:
+            return recursive_binary_search(nums,target,mid+1,right)
+        else:
+            return recursive_binary_search(nums,target,left,mid-1)
+nums = [1,2,3,4,5,6,7,8,8,8,8,8,8,8,8]
+target = 8
+x = (recursive_binary_search(nums,target,0,len(nums)-1))
+print(x[0],x[1])
